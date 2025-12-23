@@ -1,0 +1,189 @@
+{
+	"info": {
+		"_postman_id": "95a99ad2-718a-4564-b13a-1b9f6570832d",
+		"name": "Lead Management",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "12163649"
+	},
+	"item": [
+		{
+			"name": "Login",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\": \"nikhil@yopmail.com\", \r\n    \"password\": \"Test@123\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}login",
+					"host": [
+						"{{baseUrl}}login"
+					]
+				},
+				"description": "Generated from cURL: curl -X POST http://localhost:8000/api/login \\\r\n     -H \"Content-Type: application/json\" \\\r\n     -d '{\"email\": \"user@example.com\", \"password\": \"password\"}'"
+			},
+			"response": []
+		},
+		{
+			"name": "Leads",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{accessToken}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"name\": \"Nikhl Kadam\",\r\n    \"email\": \"nikhil\",\r\n    \"phone\": \"1234567890\",\r\n    \"source\": \"\",\r\n    \"message\": \"\"\r\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}leads",
+					"host": [
+						"{{baseUrl}}leads"
+					],
+					"query": [
+						{
+							"key": "search",
+							"value": "Johnny",
+							"disabled": true
+						}
+					]
+				},
+				"description": "Generated from cURL: curl -X POST http://localhost:8000/api/leads \\\r\n  -H \"Authorization: Bearer YOUR_ACCESS_TOKEN\" \\\r\n  -H \"Content-Type: application/json\" \\\r\n  -d '{\r\n    \"name\": \"John Doe\",\r\n    \"email\": \"john@example.com\",\r\n    \"phone\": \"1234567890\",\r\n    \"source\": \"website\",\r\n    \"message\": \"Interested in your product\"\r\n  }'"
+			},
+			"response": []
+		},
+		{
+			"name": "Logout",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{accessToken}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}logout",
+					"host": [
+						"{{baseUrl}}logout"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Refresh Token",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"refresh_token\": \"5dRHRNRPBQDquBgl9Dfgrsaj54LbaUo2nGu823fzoDFDFDW6UvcVYl9LeQjj3kfmg2vx2axqTroYkXUK\"\r\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}refresh-token",
+					"host": [
+						"{{baseUrl}}refresh-token"
+					]
+				},
+				"description": "Generated from cURL: curl -X POST http://localhost:8000/api/refresh-token \\\r\n  -H \"Content-Type: application/json\" \\\r\n  -H \"Accept: application/json\" \\\r\n  -d '{\r\n    \"refresh_token\": \"your_refresh_token_here\"\r\n  }'"
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": ""
+		},
+		{
+			"key": "accessToken",
+			"value": ""
+		}
+	]
+}
